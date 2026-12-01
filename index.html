@@ -1,0 +1,2370 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>David Gottri — Ingénieur Mécanique & Simulation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FAF7F2;
+      --surface: #FFFFFF;
+      --ink: #18181B;
+      --ink-muted: #3F3F46;
+      --border: #18181B;
+
+      /* Palette Néo-Brutaliste Douce */
+      --mustard: #FACC15;
+      --sage: #A7F3D0;
+      --sky: #BAE6FD;
+      --coral: #FDA4AF;
+      --lavender: #DDD6FE;
+      --peach: #FED7AA;
+      --sand: #F3EFE6;
+
+      --shadow-sm: 3px 3px 0px #18181B;
+      --shadow-md: 5px 5px 0px #18181B;
+      --shadow-lg: 8px 8px 0px #18181B;
+      --radius: 12px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    section[id] {
+      scroll-margin-top: 96px;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background-color: var(--bg);
+      background-image: radial-gradient(#18181B 0.75px, transparent 0.75px);
+      background-size: 24px 24px;
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4, .display {
+      font-family: 'Space Grotesk', sans-serif;
+      letter-spacing: -0.025em;
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 14px;
+      z-index: 50;
+      max-width: 1120px;
+      margin: 14px auto 0;
+      padding: 0 16px;
+    }
+
+    nav {
+      background: var(--surface);
+      border: 2.5px solid var(--border);
+      border-radius: 999px;
+      padding: 9px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brand {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 1.02rem;
+      text-decoration: none;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .brand-badge {
+      background: var(--mustard);
+      border: 2px solid var(--border);
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      transform: rotate(-3deg);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 14px;
+      list-style: none;
+      align-items: center;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 5px 9px;
+      border-radius: 8px;
+      transition: background 0.15s;
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover {
+      background: var(--mustard);
+    }
+
+    /* Boutons mécaniques */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 11px 18px;
+      border: 2.5px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+      color: var(--ink);
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.15s ease;
+    }
+
+    .btn:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .btn:active {
+      transform: translate(3px, 3px);
+      box-shadow: 0px 0px 0px #18181B;
+    }
+
+    .btn-yellow { background: var(--mustard); }
+    .btn-sage { background: var(--sage); }
+    .btn-sky { background: var(--sky); }
+    .btn-coral { background: var(--coral); }
+
+    .nav-btn {
+      padding: 7px 14px;
+      font-size: 0.84rem;
+      border-radius: 999px;
+      background: var(--sage);
+      white-space: nowrap;
+    }
+
+    /* Layout principal */
+    main {
+      max-width: 1120px;
+      margin: 36px auto 72px;
+      padding: 0 16px;
+    }
+
+    #homeView {
+      display: flex;
+      flex-direction: column;
+      gap: 60px;
+    }
+
+    /* Cartes Néo-Brutalistes */
+    .box {
+      background: var(--surface);
+      border: 2.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow-md);
+      position: relative;
+    }
+
+    /* Hero avec espace Photo */
+    .hero-wrap {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .sticker {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border: 2px solid var(--border);
+      border-radius: 999px;
+      box-shadow: 2px 2px 0px var(--border);
+    }
+
+    .sticker-with-icon {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .flag-at {
+      width: 16px;
+      height: 11px;
+      border: 1.5px solid var(--border);
+      border-radius: 2px;
+      flex-shrink: 0;
+      display: block;
+    }
+
+    .sticker-tilt-left { transform: rotate(-2deg); }
+
+    .hero-title {
+      font-size: clamp(2.05rem, 4vw, 3rem);
+      line-height: 1.08;
+      margin: 16px 0 14px;
+    }
+
+    .highlight {
+      background: var(--mustard);
+      padding: 0 8px;
+      border-radius: 6px;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
+
+    .hero-lead {
+      font-size: 1.04rem;
+      color: var(--ink-muted);
+      margin-bottom: 24px;
+      max-width: 56ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* Carte Portrait + Repères */
+    .profile-card {
+      background: var(--sky);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    /* Grille interne du bloc Hero gauche (texte + photo verticale) */
+    .hero-main-grid {
+      display: grid;
+      grid-template-columns: 1fr 220px;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .photo-frame {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      background: var(--surface);
+      border: 2.5px solid var(--border);
+      border-radius: 10px;
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+
+    @media (max-width: 720px) {
+      .hero-main-grid {
+        grid-template-columns: 1fr;
+      }
+      .photo-frame {
+        max-width: 240px;
+        margin: 0 auto;
+      }
+    }
+
+    .photo-placeholder {
+      width: 100%;
+      height: 100%;
+      background: repeating-linear-gradient(
+        -45deg,
+        #FAF7F2,
+        #FAF7F2 10px,
+        #F3EFE6 10px,
+        #F3EFE6 20px
+      );
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 16px;
+      gap: 6px;
+    }
+
+    .photo-tag {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      background: var(--mustard);
+      border: 2px solid var(--border);
+      padding: 3px 10px;
+      border-radius: 6px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 700;
+      box-shadow: 2px 2px 0px var(--border);
+    }
+
+    .id-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .id-list li {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 0.88rem;
+      box-shadow: 2px 2px 0px var(--border);
+    }
+
+    .id-list strong {
+      display: block;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    /* En-têtes de section */
+    .sec-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .sec-title {
+      font-size: 1.85rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .sec-num {
+      background: var(--ink);
+      color: var(--mustard);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.95rem;
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    /* Grilles */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    /* Frise chronologique ascendante — Section Études */
+    .edu-timeline {
+      position: relative;
+      padding-left: 44px;
+      padding-top: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .edu-timeline::before {
+      content: "";
+      position: absolute;
+      left: 16px;
+      top: 14px;
+      bottom: 12px;
+      width: 3.5px;
+      background: var(--border);
+      border-radius: 2px;
+    }
+
+    .edu-timeline-arrow {
+      position: absolute;
+      left: 5px;
+      top: 0;
+      width: 26px;
+      height: 26px;
+      background: var(--mustard);
+      border: 2px solid var(--border);
+      border-radius: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 2px 2px 0px var(--border);
+      z-index: 2;
+    }
+
+    .edu-step {
+      position: relative;
+      padding: 20px 22px;
+      background: var(--sand);
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      box-shadow: 3px 3px 0px var(--border);
+    }
+
+    .edu-step-current {
+      background: #FFFDF7;
+    }
+
+    .edu-dot {
+      position: absolute;
+      left: -35px;
+      top: 24px;
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 3px solid var(--border);
+      box-shadow: 2px 2px 0px var(--border);
+      z-index: 2;
+    }
+
+    .edu-step-current .edu-dot {
+      background: var(--mustard);
+    }
+
+    .edu-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 18px;
+      margin-bottom: 12px;
+    }
+
+    .edu-meta-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .edu-status-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      background: var(--sage);
+      border: 1.5px solid var(--border);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .edu-logos {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .edu-logo-slot {
+      width: 82px;
+      height: 54px;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 9px;
+      padding: 6px 8px;
+      box-shadow: 2px 2px 0px var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .edu-logo-slot img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    .edu-logo-fallback {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.64rem;
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--ink-muted);
+      border: 1.5px dashed var(--border);
+      border-radius: 5px;
+      padding: 2px;
+    }
+
+    .edu-bullets {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px 18px;
+      margin: 12px 0 14px;
+      padding-top: 12px;
+      border-top: 1.5px dashed var(--border);
+    }
+
+    .edu-bullets li {
+      position: relative;
+      padding-left: 16px;
+      font-size: 0.89rem;
+      color: var(--ink-muted);
+      line-height: 1.45;
+    }
+
+    .edu-bullets li::before {
+      content: "▪";
+      position: absolute;
+      left: 0;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .edu-bullets strong {
+      color: var(--ink);
+    }
+
+    /* Tuiles Expériences Pro cliquables */
+    .exp-item {
+      padding: 18px;
+      background: var(--sand);
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 16px;
+      cursor: pointer;
+      box-shadow: 3px 3px 0px var(--border);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.15s ease;
+    }
+
+    .exp-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .exp-item:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 5px 5px 0px var(--border);
+      background: #FFFDF9;
+    }
+
+    .exp-item:active {
+      transform: translate(2px, 2px);
+      box-shadow: 0px 0px 0px var(--border);
+    }
+
+    .exp-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .exp-date {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .exp-role {
+      font-size: 1.08rem;
+      font-weight: 700;
+    }
+
+    .exp-place {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin-bottom: 8px;
+    }
+
+    .exp-desc {
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+      margin-bottom: 12px;
+    }
+
+    .exp-cta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 10px;
+      border-top: 1.5px dashed var(--border);
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    /* Boîte à outils */
+    .tools-strip {
+      margin-top: 22px;
+      background: var(--surface);
+      border: 2.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 26px;
+      box-shadow: var(--shadow-md);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .tool-col h4 {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      color: var(--ink-muted);
+    }
+
+    .pill-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border: 2px solid var(--border);
+      border-radius: 7px;
+      background: var(--bg);
+    }
+
+    .pill-mustard { background: var(--mustard); }
+    .pill-sage { background: var(--sage); }
+    .pill-lavender { background: var(--lavender); }
+    .pill-sky { background: var(--sky); }
+    .pill-coral { background: var(--coral); }
+    .pill-peach { background: var(--peach); }
+
+    /* Cartes Projets */
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .project-card:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .proj-frame {
+      height: 165px;
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 0px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .bg-sky { background: var(--sky); }
+    .bg-sage { background: var(--sage); }
+    .bg-lavender { background: var(--lavender); }
+    .bg-coral { background: var(--coral); }
+    .bg-peach { background: var(--peach); }
+
+    .proj-stamp {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      transform: rotate(3deg);
+    }
+
+    .proj-title {
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+      line-height: 1.25;
+    }
+
+    .proj-text {
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+      margin-bottom: 18px;
+    }
+
+    .proj-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 14px;
+      border-top: 2px dashed var(--border);
+      gap: 10px;
+    }
+
+    .open-link {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 0.88rem;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 2px;
+      white-space: nowrap;
+    }
+
+    /* Section Associatif */
+    .asso-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      cursor: pointer;
+    }
+
+    .asso-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .asso-header-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .insta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      text-decoration: none;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .insta-pill:hover {
+      transform: translateY(-1px);
+      background: #fdf2f8;
+    }
+
+    .asso-role {
+      font-size: 1.25rem;
+      margin-top: 6px;
+    }
+
+    .asso-org {
+      font-weight: 700;
+      color: var(--ink-muted);
+      font-size: 0.95rem;
+    }
+
+    .asso-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .asso-list li {
+      position: relative;
+      padding-left: 18px;
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+    }
+
+    .asso-list li::before {
+      content: "→";
+      position: absolute;
+      left: 0;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    /* Section Intérêts & Passions */
+    .passion-card {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .passion-icon {
+      width: 46px;
+      height: 46px;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 2px 2px 0px var(--border);
+    }
+
+    .passion-title {
+      font-size: 1.2rem;
+    }
+
+    .passion-desc {
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+    }
+
+    /* Documents & Contact */
+    .doc-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 16px;
+      background: var(--sand);
+      border: 2px solid var(--border);
+      border-radius: 10px;
+    }
+
+    .contact-banner {
+      background: var(--mustard);
+    }
+
+    .contact-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-top: 20px;
+    }
+
+    .c-tile {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      text-decoration: none;
+      color: var(--ink);
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.1s;
+    }
+
+    .c-tile:hover {
+      transform: translate(-1px, -1px);
+      background: var(--bg);
+    }
+
+    .c-tile small {
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+      margin-bottom: 3px;
+    }
+
+    .c-tile span {
+      font-weight: 700;
+      font-size: 0.92rem;
+      word-break: break-all;
+    }
+
+    /* ================= PAGE DÉTAILLÉE (FULL PAGE VIEW) ================= */
+    #detailView {
+      display: none;
+      flex-direction: column;
+      gap: 28px;
+      animation: fadeSlide 0.2s ease-out;
+    }
+
+    #detailView.active {
+      display: flex;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .detail-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .detail-hero {
+      border: 2.5px solid var(--border);
+      border-radius: 16px;
+      padding: 32px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .detail-hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 20px;
+    }
+
+    .detail-logo-box {
+      background: var(--surface);
+      border: 2.5px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      box-shadow: var(--shadow-sm);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .detail-logo-box img {
+      max-height: 54px;
+      max-width: 170px;
+      width: auto;
+      height: auto;
+      display: block;
+      object-fit: contain;
+    }
+
+    @media (max-width: 720px) {
+      .detail-hero-top {
+        flex-direction: column-reverse;
+      }
+      .edu-header {
+        flex-direction: column-reverse;
+      }
+      .edu-bullets {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .detail-hero h1 {
+      font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+      line-height: 1.15;
+      margin: 14px 0 8px;
+    }
+
+    .detail-sub {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin-bottom: 16px;
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .detail-col {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .detail-card {
+      background: var(--surface);
+      border: 2.5px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .detail-card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .detail-card p {
+      font-size: 0.96rem;
+      color: var(--ink-muted);
+      margin-bottom: 10px;
+    }
+
+    .detail-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .detail-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .detail-list li {
+      position: relative;
+      padding-left: 20px;
+      font-size: 0.95rem;
+      color: var(--ink-muted);
+    }
+
+    .detail-list li::before {
+      content: "▪";
+      position: absolute;
+      left: 0;
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .gallery-slot {
+      background: var(--sand);
+      border: 2px dashed var(--border);
+      border-radius: 10px;
+      padding: 24px 18px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 190px;
+    }
+
+    .gallery-slot img {
+      width: 100%;
+      border-radius: 8px;
+      border: 2px solid var(--border);
+      display: block;
+    }
+
+    .resource-card {
+      background: var(--sand);
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .resource-card:first-of-type {
+      margin-top: 0;
+    }
+
+    .resource-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .detail-bottom-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-top: 12px;
+    }
+
+    footer {
+      text-align: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      padding-bottom: 36px;
+    }
+
+    @media (max-width: 920px) {
+      .hero-wrap, .grid-2, .grid-3, .tools-strip, .detail-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+
+    .exp-logo {
+      width: 52px;
+      height: 52px;
+      object-fit: contain;
+      border-radius: 6px;
+      border: 1.5px solid var(--ink, #111);
+      background: #fff;
+      padding: 3px;
+    }
+
+    .asso-modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 17, 17, 0.65);
+      backdrop-filter: blur(3px);
+      z-index: 9999;
+      padding: 24px;
+      overflow-y: auto;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .asso-modal-overlay.is-open {
+      display: flex;
+    }
+
+    .asso-modal-box {
+      background: var(--bg, #faf8f5);
+      border: 2.5px solid var(--ink, #111);
+      border-radius: 16px;
+      box-shadow: 6px 6px 0 var(--ink, #111);
+      max-width: 920px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 24px;
+    }
+
+    .asso-modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      padding-bottom: 16px;
+      border-bottom: 1.5px dashed var(--ink, #111);
+      margin-bottom: 20px;
+    }
+
+    .asso-modal-badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1.5px solid var(--ink, #111);
+      background: #f9a8d4;
+      margin-bottom: 6px;
+    }
+
+    .asso-modal-head h3 {
+      margin: 0;
+      font-size: 1.35rem;
+    }
+
+    .asso-modal-head p {
+      margin: 4px 0 0;
+      font-size: 0.9rem;
+      color: var(--ink-muted, #555);
+    }
+
+    .asso-modal-close {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 2px solid var(--ink, #111);
+      background: #fff;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    .asso-modal-close:hover {
+      background: #fee2e2;
+    }
+
+    /* Grille style Canva (affiches entières + légendes) */
+    .asso-canva-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    @media (max-width: 640px) {
+      .asso-canva-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .asso-canva-card {
+      background: #fff;
+      border: 2px solid var(--ink, #111);
+      border-radius: 12px;
+      box-shadow: 3px 3px 0 var(--ink, #111);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .asso-canva-img-wrap {
+      background: #f3f4f6;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 1.5px solid var(--ink, #111);
+    }
+
+    .asso-canva-img-wrap img {
+      width: 100%;
+      max-height: 340px;
+      object-fit: contain;
+      border-radius: 6px;
+      display: block;
+    }
+
+    .asso-canva-caption {
+      padding: 12px 14px;
+    }
+
+    .asso-canva-caption strong {
+      display: block;
+      font-size: 0.92rem;
+      margin-bottom: 4px;
+    }
+
+    .asso-canva-caption span {
+      font-size: 0.82rem;
+      color: var(--ink-muted, #555);
+      line-height: 1.4;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header>
+    <nav>
+      <a onclick="goHome()" class="brand">
+        David Gottri
+        <span class="brand-badge">Ingé Méca</span>
+      </a>
+      <ul class="nav-links" id="mainNavLinks">
+        <li><a href="#etudes" onclick="goHomeAndScroll(event, 'etudes')">Études</a></li>
+        <li><a href="#experiences" onclick="goHomeAndScroll(event, 'experiences')">Expériences pro</a></li>
+        <li><a href="#projets" onclick="goHomeAndScroll(event, 'projets')">Projets Techniques</a></li>
+        <li><a href="#associatif" onclick="goHomeAndScroll(event, 'associatif')">Engagement associatifs</a></li>
+        <li><a href="#hobbies" onclick="goHomeAndScroll(event, 'hobbies')">Hobbies</a></li>
+        <li><a href="#docs" onclick="goHomeAndScroll(event, 'docs')">CV & Docs</a></li>
+      </ul>
+      <a href="#contact" onclick="goHomeAndScroll(event, 'contact')" class="btn nav-btn">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ==================== VUE 1 : PAGE D'ACCUEIL ==================== -->
+    <div id="homeView">
+
+      <!-- ACCUEIL + PHOTO -->
+      <section class="hero-wrap">
+        <div class="box" style="display: flex; flex-direction: column; justify-content: space-between; gap: 22px;">
+          <div class="hero-main-grid">
+            <div>
+              <span class="sticker sticker-tilt-left" style="background: var(--sage);">Recherche Stage • Septembre 2027 – Février 2028</span>
+              <h1 class="hero-title">
+                Enchanté, moi c'est David.<br>
+                Voici mon <span class="highlight">portfolio</span>.
+              </h1>
+              <p class="hero-lead" style="margin-bottom: 0;">
+                Étudiant en dernière année à <strong>SIGMA Clermont</strong> (Structures & Matériaux Avancés) et en <strong>Master 2 Mécanique</strong> à l'UCA
+              </p>
+            </div>
+
+            <!-- Photo verticale intégrée à droite dans le bloc de gauche -->
+            <div class="photo-frame">
+              <img src="photo-portrait.jpg" alt="Portrait de David Gottri" onerror="this.style.display='none'; document.getElementById('photoFallback').style.display='flex';">
+              <div id="photoFallback" class="photo-placeholder" style="display: none;">
+                <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#18181B" stroke-width="2">
+                  <circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 5-6 8-6s6.5 2 8 6"/>
+                </svg>
+                <strong style="font-size: 0.9rem;">Ta photo ici</strong>
+                <span class="mono" style="font-size: 0.72rem; color: var(--ink-muted);">photo-david.jpg</span>
+              </div>
+              <span class="photo-tag">David Gottri • 22 ans</span>
+            </div>
+          </div>
+
+          <div class="hero-actions">
+            <a href="CV_David_Gottri.pdf" target="_blank" class="btn">Télécharger mon CV (PDF)</a>
+            <a href="https://www.linkedin.com" target="_blank" rel="noopener" class="btn btn-sky">LinkedIn ↗</a>
+          </div>
+        </div>
+
+        <!-- Colonne droite : Repères -->
+        <aside class="box profile-card" style="justify-content: space-between;">
+          <div>
+            <span class="sticker sticker-tilt-right" style="background: var(--mustard);">En un coup d'oeil</span>
+          </div>
+
+          <ul class="id-list">
+            <li>
+              <strong>Année de césure</strong>
+              Je prévois de faire une année de césure entre mars 2027 et 2028.
+            </li>
+            <li>
+              <strong>Formation</strong>
+              Double diplôme SIGMA Clermont & M2 Mécanique (UCA)
+            </li>
+            <li>
+              <strong>Dernière expérience</strong>
+              Stagiaire chercheur à l'Université d'Innsbruck (Autriche)
+            </li>
+            <li>
+              <strong>Localisation & Mobilité</strong>
+              Clermont-Ferrand • Permis B
+            </li>
+          </ul>
+        </aside>
+      </section>
+
+      <!-- 1. ETUDES -->
+      <section id="etudes">
+        <div class="sec-head">
+          <h2 class="sec-title"><span class="sec-num">01</span> Etudes</h2>
+          <span class="mono" style="font-size: 0.85rem;">Parcours académique & spécialisation</span>
+        </div>
+
+        <!-- Formations en frise chronologique ascendante -->
+        <div class="box">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px;">
+            <h3 style="font-size: 1.3rem;">Formation</h3>
+            <span class="sticker" style="background: var(--lavender);">Académique</span>
+          </div>
+
+          <div class="edu-timeline">
+            <!-- Flèche ascendante vers le haut -->
+            <div class="edu-timeline-arrow" title="Progression chronologique vers le haut">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#18181B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 19V5"/><path d="M5 12l7-7 7 7"/>
+              </svg>
+            </div>
+
+            <!-- Étape la plus récente / en cours (en haut) -->
+            <article class="edu-step edu-step-current">
+              <span class="edu-dot"></span>
+              <div class="edu-header">
+                <div>
+                  <div class="edu-meta-row">
+                    <span class="exp-date">2024 – 2027 (En cours)</span>
+                    <span class="edu-status-tag">Double Diplôme</span>
+                  </div>
+                  <div class="exp-role">Diplôme d'Ingénieur & Master 2 Mécanique</div>
+                  <div class="exp-place" style="margin-bottom: 0;">SIGMA Clermont (Structures & Matériaux Avancés) & Université Clermont Auvergne • Clermont-Ferrand</div>
+                </div>
+
+                <!-- Emplacements logos écoles -->
+                <div class="edu-logos">
+                  <div class="edu-logo-slot" title="Logo SIGMA Clermont">
+                    <img src="logo-sigma.jpg" alt="Logo SIGMA Clermont" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="edu-logo-fallback" style="display: none;">Logo<br>SIGMA</div>
+                  </div>
+                  <div class="edu-logo-slot" title="Logo Université Clermont Auvergne">
+                    <img src="logo-uca.jpeg" alt="Logo UCA" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="edu-logo-fallback" style="display: none;">Logo<br>UCA</div>
+                  </div>
+                </div>
+              </div>
+
+              <p class="exp-desc" style="margin-bottom: 0;">
+                Double cursus alliant dimensionnement industriel de structures et modélisation mécanique avancée du comportement des matériaux.
+              </p>
+
+              <ul class="edu-bullets">
+                <li><strong>Calcul de structures :</strong> RdM avancée, éléments finis (ANSYS, Hypermesh), optimisation structurelle.</li>
+                <li><strong>Comportement limite :</strong> endommagement, fatigue, mécanique de la rupture.</li>
+                <li><strong>Probabilités & Data :</strong> quantification des incertitudes, fiabilité des structures et bases du Machine Learning.</li>
+                <li><strong>Expérimental :</strong> photomécanique (corrélation d'images), analyse multi-échelles, matériaux composites.</li>
+              </ul>
+
+              <div class="pill-wrap">
+                <span class="pill pill-lavender">Structures & Matériaux</span>
+                <span class="pill pill-sky">Éléments Finis</span>
+                <span class="pill">Fiabilité</span>
+              </div>
+            </article>
+
+            <!-- Étape précédente (en bas) -->
+            <article class="edu-step">
+              <span class="edu-dot"></span>
+              <div class="edu-header">
+                <div>
+                  <div class="edu-meta-row">
+                    <span class="exp-date">2022 – 2024</span>
+                  </div>
+                  <div class="exp-role">Classe Préparatoire aux Grandes Écoles (CPGE — PSI*)</div>
+                  <div class="exp-place" style="margin-bottom: 0;">Lycée Kléber • Strasbourg</div>
+                </div>
+
+                <!-- Emplacement logo lycée -->
+                <div class="edu-logos">
+                  <div class="edu-logo-slot" title="Logo Lycée Kléber">
+                    <img src="logo-kleber.jpg" alt="Logo Lycée Kléber" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="edu-logo-fallback" style="display: none;">Logo<br>Kléber</div>
+                  </div>
+                </div>
+              </div>
+
+              <p class="exp-desc" style="margin-bottom: 0;">
+                Formation scientifique intensive en Physique et Sciences de l'Ingénieur préparant aux concours des Grandes Écoles.
+              </p>
+
+              <div class="pill-wrap" style="margin-top: 12px;">
+                <span class="pill">Physique</span>
+                <span class="pill">Mathématiques</span>
+                <span class="pill">Sciences de l'Ingénieur</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. EXPERIENCES PRO -->
+      <section id="experiences">
+        <div class="sec-head">
+          <h2 class="sec-title"><span class="sec-num">02</span> Experiences pro</h2>
+          <span class="mono" style="font-size: 0.85rem;">Clique sur une expérience pour ouvrir sa page détaillée.</span>
+        </div>
+
+        <!-- Expériences pro -->
+        <div class="box">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+            <h3 style="font-size: 1.3rem;">Expériences Pro</h3>
+            <span class="sticker" style="background: var(--coral);">Terrain</span>
+          </div>
+
+          <!-- Tuile Innsbruck cliquable -->
+          <div class="exp-item" onclick="openDetail('exp-innsbruck')">
+            <div class="exp-top">
+              <div>
+                <div class="exp-role">Stagiaire chercheur en géotechnique</div>
+                <div class="exp-place">Université d’Innsbruck • Autriche</div>
+              </div>
+              <div style="display: flex; align-items: center; gap: 10px; flex-shrink: 0;">
+                <span class="exp-date">Mai – Sept. 2026</span>
+                <img src="logo-innsbruck.png" alt="Logo Université d'Innsbruck" class="exp-logo">
+              </div>
+            </div>
+            <p class="exp-desc">
+              Modélisation numérique 3D (PLAXIS 3D) de l'interaction entre le pont de Lueg et un glissement de terrain. Reconstruction CAO complexe sur AutoCAD.
+            </p>
+            <div class="exp-cta-row">
+              <div class="pill-wrap">
+                <span class="pill pill-sky">Eléments finis</span>
+                <span class="pill">Equipe internationale</span>
+              </div>
+              <span>Voir le détail du stage →</span>
+            </div>
+          </div>
+
+          <!-- Tuile Schaeffler cliquable -->
+          <div class="exp-item" onclick="openDetail('exp-schaeffler')">
+            <div class="exp-top">
+              <div>
+                <div class="exp-role">Opérateur en production</div>
+                <div class="exp-place">Schaeffler • Haguenau</div>
+              </div>
+              <div style="display: flex; align-items: center; gap: 10px; flex-shrink: 0;">
+                <span class="exp-date">Juil. – Août 2025</span>
+                <img src="logo-schaeffler.png" alt="Logo Schaeffler" class="exp-logo">
+              </div>
+            </div>
+            <p class="exp-desc">
+              Immersion sur ligne de production industrielle : découverte des contraintes d'atelier, cadences et contrôle qualité au quotidien.
+            </p>
+            <div class="exp-cta-row">
+              <div class="pill-wrap">
+                <span class="pill">Production</span>
+                <span class="pill">Qualité</span>
+              </div>
+              <span>Voir le détail du stage →</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Barre d'outils & langues -->
+        <div class="tools-strip">
+          <div class="tool-col">
+            <h4>Simulation & CAO</h4>
+            <div class="pill-wrap">
+              <span class="pill pill-sky">3D Experience</span>
+              <span class="pill pill-sky">ANSYS</span>
+              <span class="pill pill-sky">Hypermesh</span>
+              <span class="pill">CATIA V5</span>
+              <span class="pill">ABAQUS</span>
+              <span class="pill">PLAXIS 3D</span>
+              <span class="pill">AutoCAD</span>
+            </div>
+          </div>
+          <div class="tool-col">
+            <h4>Code & Calcul</h4>
+            <div class="pill-wrap">
+              <span class="pill pill-mustard">Python</span>
+              <span class="pill pill-mustard">MATLAB</span>
+              <span class="pill">Excel / Office</span>
+            </div>
+          </div>
+          <div class="tool-col">
+            <h4>Langues</h4>
+            <div class="pill-wrap">
+              <span class="pill pill-sage">Français (Natal)</span>
+              <span class="pill pill-sage">Anglais (B2)</span>
+              <span class="pill pill-sage">Allemand (B1)</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. PROJETS TECHNIQUES -->
+      <section id="projets">
+        <div class="sec-head">
+          <div>
+            <h2 class="sec-title"><span class="sec-num">03</span> Projets Techniques</h2>
+            <p style="font-size: 0.92rem; color: var(--ink-muted); margin-top: 4px;">Clique sur un projet pour ouvrir sa page complète (illustrations, démarche et résultats).</p>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <!-- Carte : Dimensionnement Pannes & Lisses (En cours) -->
+          <article class="box project-card" onclick="openDetail('proj-charpente')">
+            <div>
+              <div class="proj-frame bg-sage" style="padding: 0; overflow: hidden;">
+                <span class="proj-stamp">En cours</span>
+                <img src="ingerop-illustration.png" alt="Dimensionnement pannes et lisses Eurocode 3" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+              </div>
+              <h3 class="proj-title">Dimensionnement de Pannes & Lisses de Bardage — INGEROP</h3>
+              <p class="proj-text">
+                Calcul de structure métallique selon l'Eurocode 3 : évaluation des charges climatiques (neige, vent), combinaisons ELU/ELS, vérification en flexion déviée, déversement et stabilité par liernes.
+              </p>
+            </div>
+            <div class="proj-bottom">
+              <div class="pill-wrap">
+                <span class="pill">RDM</span>
+                <span class="pill">Structures</span>
+              </div>
+              <span class="open-link">Ouvrir la page →</span>
+            </div>
+          </article>
+
+          <!-- Projet 1 : Formula Student -->
+          <article class="box project-card" onclick="openDetail('proj-fs')">
+            <div>
+              <div class="proj-frame bg-sage" style="padding: 0; overflow: hidden;">
+                <span class="proj-stamp">Durée=100H</span>
+                <img src="fs-essai.png" alt="Éprouvettes Carbone/Alu - Formula Student" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+              </div>
+              <h3 class="proj-title">Protocole de collage Carbone/Métal — Formula Student</h3>
+              <p class="proj-text">
+                Conception, fabrication d'éprouvettes et campagne d'essais de traction pour fiabiliser l'assemblage collé des barres de suspension.
+              </p>
+            </div>
+            <div class="proj-bottom">
+              <div class="pill-wrap">
+                <span class="pill">Composites</span>
+                <span class="pill">Collage</span>
+              </div>
+              <span class="open-link">Ouvrir la page →</span>
+            </div>
+          </article>
+
+          
+        </div>
+      </section>
+
+      <!-- 4. ENGAGEMENT ASSOCIATIFS -->
+      <section id="associatif">
+        <div class="sec-head">
+          <div>
+            <h2 class="sec-title"><span class="sec-num">04</span> Engagement associatifs</h2>
+            <p style="font-size: 0.92rem; color: var(--ink-muted); margin-top: 4px;">Travail d'équipe, responsabilités et projets collectifs au sein de l'école (clique pour ouvrir la galerie).</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <!-- Bloc SigmaTéléthon -->
+          <div class="box asso-card" style="background: var(--sand);" onclick="openAssoModal('telethon')">
+            <div>
+              <div class="asso-header">
+                <span class="sticker" style="background: var(--coral);">2025 – 2026</span>
+                <div class="asso-header-right">
+                  <a href="https://www.instagram.com/sigma_telethon/" target="_blank" rel="noopener" class="insta-pill" onclick="event.stopPropagation()">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                      <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                      <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                    </svg>
+                    Instagram ↗
+                  </a>
+                  <img src="logo-telethon.jpeg" alt="Logo SigmaTéléthon" class="exp-logo" onerror="this.style.display='none';">
+                </div>
+              </div>
+              <h3 class="asso-role">Responsable Communication</h3>
+              <div class="asso-org">Association caritative « SigmaTéléthon » • SIGMA Clermont</div>
+              <ul class="asso-list" style="margin-top: 14px;">
+                <li>Mission principale : Préparation de la journée Téléthon de la ville d'Aubière.</li>
+                <li>Le reste de l'année ? Représentation de l'association à divers évènements et organisation d'évènements à l'école</li>
+                <li>Ma mission : Organiser et coordonner de la stratégie de communication pour les événements caritatifs de l'école.</li>
+                <li>Création des supports graphiques (affiches, visuels événementiels) et animation des réseaux sociaux.</li>
+              </ul>
+            </div>
+            <div class="exp-cta-row">
+              <div class="pill-wrap">
+                <span class="pill">Communication</span>
+                <span class="pill">Création visuelle</span>
+                <span class="pill">Événementiel</span>
+              </div>
+              <span>Voir les affiches →</span>
+            </div>
+          </div>
+
+          <!-- Bloc Équilibre -->
+          <div class="box asso-card" style="background: var(--sand);" onclick="openAssoModal('equilibre')">
+            <div>
+              <div class="asso-header">
+                <span class="sticker" style="background: var(--sage);">2025 - 2026</span>
+                <div class="asso-header-right">
+                  <a href="https://www.instagram.com/equilibre.sigma/" target="_blank" rel="noopener" class="insta-pill" onclick="event.stopPropagation()">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                      <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                      <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                    </svg>
+                    Instagram ↗
+                  </a>
+                  <img src="logo-equilibre.png" alt="Logo Équilibre" class="exp-logo" onerror="this.style.display='none';">
+                </div>
+              </div>
+              <h3 class="asso-role">Trésorier</h3>
+              <div class="asso-org">Association « Équilibre » • SIGMA Clermont</div>
+              <ul class="asso-list" style="margin-top: 14px;">
+                <li>Activité principale : système de commande des produits frais du marché aux étudiants de l'école à des tarifs réduits </li>
+                <li>Et sinon ? Organisation d'évènements au bar de l'école pour faire découvrir les produits du marché, d'atelier sur des pratiques écologiques ou encore greenwalk</li>
+                <li>Ma mission : Élaboration et suivi du budget prévisionnel, des recettes et des dépenses de l'association.</li>
+                <li>Participation à l'organisation et au financement des événements de l'association.</li>
+              </ul>
+            </div>
+            <div class="exp-cta-row">
+              <div class="pill-wrap">
+                <span class="pill">Trésorerie</span>
+                <span class="pill">Gestion de projet</span>
+                <span class="pill">Événementiel</span>
+              </div>
+              <span>Voir les visuels →</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. HOBBIES -->
+      <section id="hobbies">
+        <div class="sec-head">
+          <div>
+            <h2 class="sec-title"><span class="sec-num">05</span> Hobbies</h2>
+            <p style="font-size: 0.92rem; color: var(--ink-muted); margin-top: 4px;">Ce qui me fait avancer en dehors des cours.</p>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="box passion-card">
+            <div class="passion-icon" style="background: var(--mustard);">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#18181B" stroke-width="2">
+                <path d="M13 4v4l3 2M7 20l3-6 3 2 2 4M10 10l-3 3"/>
+                <circle cx="13" cy="4" r="1.5"/>
+              </svg>
+            </div>
+            <h3 class="passion-title">Course à pied & Trail</h3>
+            <p class="passion-desc">
+              Pratique régulière de la course à pied et préparation d'épreuves longue distance. Un sport d'endurance qui apprend la régularité, l'autonomie et la gestion de l'effort.
+            </p>
+          </div>
+
+          <div class="box passion-card">
+            <div class="passion-icon" style="background: var(--sage);">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#18181B" stroke-width="2">
+                <path d="M3 20l6-11 4 6 3-4 5 9H3z"/>
+              </svg>
+            </div>
+            <h3 class="passion-title">Randonnée & Montagne</h3>
+            <p class="passion-desc">
+              Goût pour les grands espaces et les itinéraires alpins (notamment lors de mon séjour à Innsbruck) : préparation de tracés, orientation et lecture de terrain.
+            </p>
+          </div>
+
+          <div class="box passion-card">
+            <div class="passion-icon" style="background: var(--sky);">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#18181B" stroke-width="2">
+                <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+              </svg>
+            </div>
+            <h3 class="passion-title">Numérique et IA</h3>
+            <p class="passion-desc">
+              Curiosité marquée pour l'IA, les nouvelles technologies (et l'informatique en général). J'aime par exemple "customiser" mes appareils ou encore automatiser des tâches quotidiennes. Ce site en est une belle illustration :)
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. DOCUMENTS -->
+      <section id="docs">
+        <div class="sec-head">
+          <h2 class="sec-title"><span class="sec-num">06</span> Documents à emporter</h2>
+        </div>
+
+        <div class="grid-2">
+          <div class="box">
+            <h3 style="margin-bottom: 12px;">Curriculum Vitae</h3>
+            <div class="doc-row">
+              <div>
+                <strong>CV_David_Gottri.pdf</strong>
+                <p style="font-size: 0.85rem; color: var(--ink-muted);">Format A4 prêt à imprimer ou transférer.</p>
+              </div>
+              <a href="CV_David_Gottri.pdf" target="_blank" class="btn btn-yellow">Télécharger</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. CONTACT -->
+      <section id="contact" class="box contact-banner">
+        <span class="sticker" style="background: var(--surface); margin-bottom: 12px;"></span>
+        <h2 style="font-size: 1.9rem; margin-bottom: 6px;">Un projet, une question ou une offre de stage ?</h2>
+        <p style="font-size: 0.98rem; max-width: 58ch;">
+          N'hésite pas à m'écrire directement ou à m'appeler, je réponds rapidement.
+        </p>
+
+        <div class="contact-cards">
+          <a href="mailto:david.gottri@sigma-clermont.fr" class="c-tile">
+            <small>EMAIL</small>
+            <span>david.gottri@sigma-clermont.fr</span>
+          </a>
+          <a href="tel:+33771771252" class="c-tile">
+            <small>TÉLÉPHONE</small>
+            <span>07 71 77 12 52</span>
+          </a>
+          <a href="https://www.linkedin.com/in/davidgottri/" target="_blank" rel="noopener" class="c-tile">
+            <small>LINKEDIN</small>
+            <span>David Gottri ↗</span>
+          </a>
+          <div class="c-tile">
+            <small>MOBILITÉ</small>
+            <span>Clermont-Ferrand • Permis B</span>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== VUE 2 : PAGE DÉTAILLÉE PLEIN ÉCRAN ==================== -->
+    <div id="detailView">
+      <div class="detail-topbar">
+        <button onclick="goHome()" class="btn btn-yellow">← Retour au portfolio</button>
+        <span id="detailBreadcrumb" class="mono" style="font-size: 0.84rem; color: var(--ink-muted);"></span>
+      </div>
+
+      <div id="detailContainer"></div>
+
+      <div class="detail-bottom-nav">
+        <button onclick="goHome()" class="btn">← Retour à l'accueil</button>
+        <div style="display: flex; gap: 10px;">
+          <button id="prevDetailBtn" class="btn btn-sky">← Précédent</button>
+          <button id="nextDetailBtn" class="btn btn-sage">Suivant →</button>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <footer>
+    David Gottri • Hébergé gratuitement sur GitHub Pages
+  </footer>
+
+  <!-- Modale Galerie Associations -->
+  <div id="assoModal" class="asso-modal-overlay" onclick="closeAssoModal(event)">
+    <div class="asso-modal-box">
+      <div class="asso-modal-head">
+        <div>
+          <span id="assoModalBadge" class="asso-modal-badge"></span>
+          <h3 id="assoModalTitle"></h3>
+          <p id="assoModalSub"></p>
+        </div>
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <a id="assoModalInsta" href="#" target="_blank" rel="noopener" class="insta-pill">Instagram ↗</a>
+          <button type="button" class="asso-modal-close" onclick="closeAssoModal()">✕</button>
+        </div>
+      </div>
+
+      <!-- Grille des visuels avec légendes -->
+      <div id="assoModalGrid" class="asso-canva-grid"></div>
+    </div>
+  </div>
+
+  <script>
+    // Base de données des pages détaillées (Expériences, Projets)
+    const PAGES = {
+      'exp-innsbruck': {
+        category: 'Expérience Professionnelle',
+        badge: 'Mai – Septembre 2026 • Innsbruck, Autriche',
+        flag: 'at',
+        color: 'var(--sky)',
+        title: 'Stage de recherche : Modélisation 3D du Pont de Lueg',
+        subtitle: 'Université d’Innsbruck • Département d’Infrastructure',
+        tags: ['PLAXIS 3D', 'AutoCAD', 'Éléments Finis', 'Modélisation 3D', 'Anglais / Allemand'],
+        logo: 'logo-innsbruck.png',
+        sections: [
+          {
+            title: 'Contexte du stage & Enjeux',
+            paragraphs: [
+              'Au sein d’une équipe de recherche internationale à l’Université d’Innsbruck, j’ai travaillé sur le comportement mécanique du pont de Lueg (viaduc majeur sur l’axe autoroutier du Brenner en Autriche), dont une section est soumise aux mouvements lents d’un glissement de terrain profond (versant du Padauner Berg).',
+              'L’objectif était de construire un modèle numérique 3D fidèle de la structure et de son environnement géotechnique afin d’analyser l’interaction sol-structure et les efforts induits sur les appuis.'
+            ]
+          },
+          {
+            title: 'Missions réalisées & Méthodologie',
+            list: [
+              'Exploitation des plans d’archives techniques (ASFINAG) et reconstruction géométrique 3D précise des piles, fondations et tabliers sur AutoCAD.',
+              'Importation, nettoyage géométrique et intégration de l’ouvrage dans le massif géologique sous PLAXIS 3D.',
+              'Tests progressifs de maillage et validation composant par composant avant le lancement des calculs complets.',
+              'Rédaction d’un rapport technique complet et soutenance orale de 15 minutes en anglais devant le département.'
+            ]
+          },
+          {
+            title: 'Difficultés rencontrées & Solutions apportées',
+            highlight: true,
+            paragraphs: [
+              'L’importation directe d’une géométrie CAO d’ouvrage d’art très détaillée provoque des singularités de maillage et des problèmes de convergence non linéaire dans PLAXIS 3D.',
+              'Pour contourner ce verrou, j’ai adopté une approche incrémentale : simplification raisonnée des détails architecturaux non porteurs, isolation et test de chaque sous-ensemble (piles, fondations, tablier) séparément avant l’assemblage final.'
+            ]
+          }
+        ],
+        gallery: [
+          {
+            image: 'innsbruck-cad.jpg',
+            caption: 'Modèle CAO 3D d’une section du pont reconstruit sous AutoCAD',
+            hint: 'Dépose une image "innsbruck-cad.jpg" dans ton dossier pour l’afficher ici'
+          },
+          {
+            image: 'innsbruck-displacement.jpg',
+            caption: 'Champs des déplacements incrémentaux lors de la phase 7 d’excavation sur PLAXIS 3D',
+            hint: 'Dépose une image "innsbruck-displacement.jpg" dans ton dossier pour l’afficher ici'
+          }
+        ],
+        resources: [
+          {
+            title: 'Support de soutenance — Pont de Lueg',
+            format: 'PDF • EN',
+            desc: 'Présentation orale de fin de stage : démarche CAO/EF, modélisation 3D et conclusions.',
+            file: 'innsbruck-soutenance.pdf',
+            cta: 'Ouvrir le PDF ↗'
+          }
+        ]
+      },
+
+      'exp-schaeffler': {
+        category: 'Expérience Professionnelle',
+        badge: 'Juillet – Août 2025 • Haguenau, France',
+        color: 'var(--coral)',
+        logo: 'logo-schaeffler.png',
+        title: 'Stage ouvrier : Opérateur au service traitement thermique',
+        subtitle: 'Schaeffler • Site de Haguenau (Secteur traitement thermique)',
+        tags: ['Traitement Thermique', 'Fours à Charge', '3×8', 'Rigueur & Qualité', 'Contraintes Atelier'],
+        sections: [
+          {
+            title: 'Contexte & Environnement de travail',
+            paragraphs: [
+              'Réalisé sur le site de Haguenau (environ 1 400 salariés) au sein du service de traitement thermique, ce stage d’un mois (prolongé par une mission d’intérim) a constitué ma première immersion active en milieu industriel, avec un rythme en 3×8 (matin, après-midi et nuit) et des règles de sécurité strictes.',
+              'L’atelier combine fours à passage pour la grande série et fours à charge pour le traitement par lots, avec un suivi rigoureux des caisses, des priorités et des contrôles qualité (dureté, métallographie).'
+            ]
+          },
+          {
+            title: 'Missions & Procédés observés',
+            list: [
+              'Préparation des charges destinées aux fours à charge : empilement de paniers (au palan), positionnement précis des pièces pour éviter les contacts/déformations ou pose d’entretoises pour la circulation des gaz (jusqu’à ~1 300 pièces par charge sur certains ensembles).',
+              'Observation concrète des traitements thermiques et thermochimiques (trempe-revenu, cémentation-trempe, recuit, carbonitruration / nitrocarburation) et de leur impact sur les propriétés mécaniques et la microstructure des aciers.'
+            ]
+          },
+          {
+            title: 'Enseignements & Recul critique',
+            highlight: true,
+            rightColumn: true,
+            paragraphs: [
+              'Cette immersion a directement éclairé mon orientation vers la filière Structures et Matériaux Avancés (SMA) en reliant la théorie (traitements thermiques, microstructures) à la réalité industrielle, tout en me faisant découvrir les enjeux de production et les limites pratiques de l’automatisation lorsque le positionnement des pièces et la variété des lots sont complexes.',
+              'Vivre la répétitivité des gestes, l’alternance des horaires en 3×8, les temps d’attente liés aux cycles de four et l’importance de comprendre le « pourquoi » d’une consigne m’a conforté sur un point essentiel : concevoir ou industrialiser un procédé exige de prendre en compte les contraintes humaines et opérationnelles du terrain.'
+            ]
+          }
+        ],
+        gallery: [
+          {
+            image: 'schaeffler-site.jpg',
+            caption: 'Vue aérienne du site de Haguenau',
+            hint: 'Dépose une image "schaeffler-site.jpg" dans ton dossier pour l’afficher ici'
+          }
+        ]
+      },
+
+      'proj-fs': {
+        category: 'Projet Technique & Expérimental',
+        badge: '2025 – 2026 • SIGMA Clermont',
+        color: 'var(--sage)',
+        title: 'Protocole de collage Carbone / Aluminium — Formula Student',
+        subtitle: 'Fiabilisation des barres de suspension pour les monoplaces SRT02 et SRT03 (chef d’équipe, 7 pers.)',
+        tags: ['Composites Carbone', 'Essais de Traction', 'Gestion de Projet'],
+        sections: [
+          {
+            title: 'Enjeu & Diagnostic',
+            paragraphs: [
+              'Objectif : remplacer les barres de suspension acier par du carbone (tenue ≥ 10 kN) après la rupture anormale d’une pièce collée au DP460. L’essai de 28 anciennes barres a révélé des ruptures adhésives liées au manque de préparation de surface et de traçabilité, et non à la géométrie.'
+            ]
+          },
+          {
+            title: 'Essais & Résultats clés',
+            list: [
+              'Ponçage grain 240 puis 400 + nettoyage acétone (coton puis non-tissé) avec outil interne sur visseuse : 26,6 kN de résistance moyenne.',
+              'Polymérisation DP490 en 24 h (23 °C) + 1 h (80 °C) : 21,1 kN en moyenne (+20 % vs 7 jours ambiant) et délai réduit de 168 h à 25 h.',
+              'Conservation de l’épaulement initial (« M8 ») plus performant que le profil « M10 » testé, et joint cible de 0,2 mm validé par calcul analytique de cisaillement et RDM Le Mans.'
+            ]
+          },
+          {
+            title: 'Mon rôle & Apport',
+            highlight: true,
+            paragraphs: [
+              'Chef d’équipe de 7 étudiants : coordination des pôles (essais/protocole, simulation, calcul théorique), planification et lien avec l’encadrement et les techniciens du CTT.',
+              'Mise en place d’un protocole d’atelier rigoureux (collage à 3 opérateurs, contrôle visuel à la lumière, traçabilité) pour sécuriser une pièce critique de la voiture.'
+            ]
+          }
+        ],
+        gallery: [
+          {
+            image: 'fs-triangle.png',
+            caption: 'Triangles de suspension en acier de la Formula Student',
+            hint: 'Dépose une photo "fs-triangle.png" dans ton dossier pour l’afficher ici'
+          },
+          {
+            image: 'fs-resultats.png',
+            caption: 'Résultats d’essai du dernier lot de test',
+            hint: 'Dépose un graphique "fs-resultats.png" dans ton dossier pour l’afficher ici'
+          }
+        ]
+      },
+
+      'proj-charpente': {
+        category: 'Projet Technique • Eurocode 3',
+        badge: 'En cours • SIGMA Clermont',
+        color: 'var(--sage)',
+        title: 'Dimensionnement de Pannes & Lisses de Bardage - INGEROP',
+        subtitle: 'Dimensionnement structural de pannes de toiture et lisses de bardage selon l’Eurocode 3',
+        tags: ['Eurocode 3', 'Structures Métalliques', 'Projet en cours'],
+        sections: [
+          {
+            title: 'Cadre & Objectif',
+            paragraphs: [
+              'Projet en cours à SIGMA Clermont : création d’une feuille de calcul sur Excel pour automatiser le dimensionnement des pannes et lisses de bardage.'
+            ]
+          },
+          {
+            title: 'Méthodologie & Vérifications',
+            list: [
+              'Définition des paramètres géométriques, des charges permanentes et des actions climatiques (neige et vent).',
+              'Combinaisons d’actions à l’ELU et à l’ELS en distinguant charges descendantes et soulèvement au vent.',
+              'Classification des sections (calcul élastique ou plastique), vérification en flexion déviée et cisaillement, et contrôle du déversement.',
+              'Prise en compte des critères de déformation et mise en place de liernes pour stabiliser les éléments et limiter les portées critiques.'
+            ]
+          },
+          {
+            title: 'Avancement',
+            highlight: true,
+            paragraphs: [
+              'Travaux en cours : finalisation des notes de calcul, des vérifications de stabilité et de la mise en forme des résultats.'
+            ]
+          }
+        ],
+        gallery: []
+      },
+
+      'proj-acad': {
+        category: 'Projet Académique & Simulation',
+        badge: '2026 • Cursus SIGMA / M2',
+        color: 'var(--lavender)',
+        title: 'Dimensionnement & Approche Probabiliste des Structures',
+        subtitle: 'Couplage Éléments Finis (ANSYS) et propagation d’incertitudes (Python / MATLAB)',
+        tags: ['ANSYS', 'Python', 'MATLAB', 'Fiabilité', 'Analyse de sensibilité'],
+        sections: [
+          {
+            title: 'Problématique d’ingénierie',
+            paragraphs: [
+              'Un calcul déterministe classique repose sur des valeurs nominales de chargement et de propriétés matériaux. Or, en réalité, ces paramètres présentent toujours une dispersion.',
+              'Ce projet vise à coupler un modèle éléments finis avec une approche probabiliste afin d’évaluer la probabilité de défaillance d’une structure et d’identifier les paramètres les plus critiques.'
+            ]
+          },
+          {
+            title: 'Méthode mise en œuvre',
+            list: [
+              'Paramétrage du modèle mécanique sous ANSYS (géométrie, maillage, conditions aux limites et critères de tenue).',
+              'Automatisation des appels et de l’extraction des grandeurs d’intérêt via scripts Python / MATLAB.',
+              'Modélisation des variables aléatoires (lois normales, log-normales) et estimation de la marge de fiabilité.'
+            ]
+          },
+          {
+            title: 'Ce que ce projet démontre',
+            highlight: true,
+            paragraphs: [
+              'La capacité à faire dialoguer un solveur éléments finis avec des scripts scientifiques personnalisés pour passer d’un simple calcul de contrainte à une aide à la décision robuste.'
+            ]
+          }
+        ],
+        gallery: [
+          {
+            caption: 'Illustration 1 : Champ de contraintes ou déplacement sous ANSYS',
+            hint: 'Tu peux insérer ici une capture de calcul ANSYS'
+          },
+          {
+            caption: 'Illustration 2 : Distribution de réponse et analyse de sensibilité sous Python',
+            hint: 'Tu peux insérer ici un graphique matplotlib'
+          }
+        ]
+      }
+    };
+
+    const PAGE_ORDER = [
+      'exp-innsbruck',
+      'exp-schaeffler',
+      'proj-charpente',
+      'proj-fs',
+      'proj-acad'
+    ];
+
+    // Navigation vers une page détaillée
+    function openDetail(pageId, pushHistory = true) {
+      const data = PAGES[pageId];
+      if (!data) return;
+
+      const homeView = document.getElementById('homeView');
+      const detailView = document.getElementById('detailView');
+      const container = document.getElementById('detailContainer');
+      const breadcrumb = document.getElementById('detailBreadcrumb');
+
+      breadcrumb.textContent = `Accueil / ${data.category}`;
+
+      const tagsHtml = data.tags.map(t => `<span class="pill">${t}</span>`).join('');
+
+      const renderSection = sec => {
+        const bgStyle = sec.highlight ? 'style="background: var(--mustard);"' : '';
+        const pHtml = (sec.paragraphs || []).map(p => `<p>${p}</p>`).join('');
+        const lHtml = sec.list
+          ? `<ul class="detail-list">${sec.list.map(item => `<li>${item}</li>`).join('')}</ul>`
+          : '';
+        return `
+          <div class="detail-card" ${bgStyle}>
+            <h3>${sec.title}</h3>
+            ${pHtml}
+            ${lHtml}
+          </div>
+        `;
+      };
+
+      const leftSectionsHtml = data.sections
+        .filter(sec => !sec.rightColumn)
+        .map(renderSection)
+        .join('');
+
+      const rightSectionsHtml = data.sections
+        .filter(sec => sec.rightColumn)
+        .map(renderSection)
+        .join('');
+
+      const galleryHtml = (data.gallery && data.gallery.length > 0)
+        ? data.gallery.map(g => `
+            <div class="detail-card">
+              ${g.image ? `
+                <div class="gallery-slot" style="padding: 12px; border-style: solid;">
+                  <img src="${g.image}" alt="${g.caption}">
+                  <strong style="font-size: 0.9rem; margin-top: 6px;">${g.caption}</strong>
+                </div>
+              ` : `
+                <div class="gallery-slot">
+                  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#18181B" stroke-width="2">
+                    <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/>
+                  </svg>
+                  <strong style="font-size: 0.92rem;">${g.caption}</strong>
+                  <span class="mono" style="font-size: 0.76rem; color: var(--ink-muted);">${g.hint}</span>
+                </div>
+              `}
+            </div>
+          `).join('')
+        : '';
+
+      const resourcesHtml = (data.resources && data.resources.length > 0)
+        ? `
+          <div class="detail-card">
+            <h3>Ressources & Documents</h3>
+            ${data.resources.map(r => `
+              <div class="resource-card">
+                <div class="resource-meta">
+                  <strong style="font-size: 0.94rem;">${r.title}</strong>
+                  <span class="mono" style="font-size: 0.74rem; font-weight: 700;">${r.format}</span>
+                </div>
+                <p style="font-size: 0.88rem; margin: 0;">${r.desc}</p>
+                <div>
+                  <a href="${r.file}" target="_blank" rel="noopener" class="btn btn-yellow" style="padding: 8px 14px; font-size: 0.85rem;">${r.cta || 'Consulter'}</a>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `
+        : '';
+
+      const rightColHtml = (galleryHtml || resourcesHtml || rightSectionsHtml)
+        ? `${galleryHtml}${resourcesHtml}${rightSectionsHtml}`
+        : `
+          <div class="detail-card" style="background: var(--sand);">
+            <h3>Repères clés</h3>
+            <p>Documentation et illustrations en cours d'ajout.</p>
+          </div>
+        `;
+
+      const logoHtml = data.logo
+        ? `<div class="detail-logo-box"><img src="${data.logo}" alt="Logo ${data.subtitle}"></div>`
+        : '';
+
+      const badgeIconHtml = data.flag === 'at'
+        ? `<svg class="flag-at" viewBox="0 0 18 12" aria-label="Drapeau de l'Autriche">
+             <rect width="18" height="4" y="0" fill="#ED2939"/>
+             <rect width="18" height="4" y="4" fill="#FFFFFF"/>
+             <rect width="18" height="4" y="8" fill="#ED2939"/>
+           </svg>`
+        : '';
+
+      container.innerHTML = `
+        <div class="detail-hero" style="background: ${data.color};">
+          <div class="detail-hero-top">
+            <div>
+              <span class="sticker ${badgeIconHtml ? 'sticker-with-icon' : ''}" style="background: var(--surface);">${badgeIconHtml}${data.badge}</span>
+              <h1>${data.title}</h1>
+              <div class="detail-sub">${data.subtitle}</div>
+            </div>
+            ${logoHtml}
+          </div>
+          <div class="pill-wrap">${tagsHtml}</div>
+        </div>
+
+        <div class="detail-grid" style="margin-top: 24px;">
+          <div class="detail-col">
+            ${leftSectionsHtml}
+          </div>
+          <div class="detail-col">
+            ${rightColHtml}
+          </div>
+        </div>
+      `;
+
+      // Gestion boutons Précédent / Suivant
+      const idx = PAGE_ORDER.indexOf(pageId);
+      const prevId = PAGE_ORDER[(idx - 1 + PAGE_ORDER.length) % PAGE_ORDER.length];
+      const nextId = PAGE_ORDER[(idx + 1) % PAGE_ORDER.length];
+
+      document.getElementById('prevDetailBtn').onclick = () => openDetail(prevId);
+      document.getElementById('nextDetailBtn').onclick = () => openDetail(nextId);
+
+      homeView.style.display = 'none';
+      detailView.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      if (pushHistory) {
+        history.pushState({ pageId }, '', `#${pageId}`);
+      }
+    }
+
+    function goHome(pushHistory = true) {
+      const homeView = document.getElementById('homeView');
+      const detailView = document.getElementById('detailView');
+
+      detailView.classList.remove('active');
+      homeView.style.display = 'flex';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      if (pushHistory) {
+        history.pushState({}, '', window.location.pathname);
+      }
+    }
+
+    function goHomeAndScroll(event, sectionId) {
+      if (event) event.preventDefault();
+
+      const detailView = document.getElementById('detailView');
+      const wasInDetail = detailView.classList.contains('active');
+
+      if (wasInDetail) {
+        goHome(false);
+      }
+
+      const target = document.getElementById(sectionId);
+      if (target) {
+        setTimeout(() => {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, wasInDetail ? 80 : 0);
+      }
+    }
+
+    // Support des boutons Précédent / Suivant du navigateur
+    window.addEventListener('popstate', () => {
+      const hash = window.location.hash.replace('#', '');
+      if (PAGES[hash]) {
+        openDetail(hash, false);
+      } else {
+        goHome(false);
+      }
+    });
+
+    // Ouverture directe si URL contient un hash de fiche
+    window.addEventListener('DOMContentLoaded', () => {
+      const hash = window.location.hash.replace('#', '');
+      if (PAGES[hash]) {
+        openDetail(hash, false);
+      }
+    });
+
+    const assoGalleries = {
+      'telethon': {
+        badge: '2025 – 2026 • SIGMA Clermont',
+        title: 'SigmaTéléthon — Supports de communication',
+        subtitle: 'Exemples d\'affiches événementielles et visuels réseaux sociaux réalisés pour l’association',
+        insta: 'https://www.instagram.com/sigma_telethon/',
+        items: [
+          {
+            src: 'affiche-telethon-1.png',
+            title: 'Affiche journée Téléthon',
+            caption: 'Visuel principal diffusé sur le campus et Instagram pour annoncer la journée du Téléthon.'
+          },
+          {
+            src: 'affiche-telethon-2.png',
+            title: 'Affiche recrutement bénévoles',
+            caption: 'Visuel publié sur Instagram pour recruter des bénévoles pour la journée Téléthon'
+          },
+          {
+            src: 'telethon-groupe.jpeg',
+            title: 'Photo de groupe de l\'association',
+            caption: ''
+          }
+        ]
+      },
+      'equilibre': {
+        badge: 'Trésorier • SIGMA Clermont',
+        title: 'Association Équilibre — Gestion & Événements',
+        subtitle: 'Suivi budgétaire, gestion de trésorerie et organisation des événements de l’association',
+        insta: 'https://www.instagram.com/equilibre.sigma/',
+        items: [
+          {
+            src: 'equilibre-apero.jpeg',
+            title: 'Vente de planche fromage et charcuterie au bar de l\'école',
+            caption: ''
+          },
+          {
+            src: 'equilibre-potager.jpeg',
+            title: 'Participation à l\'entretien du potager de l\'association',
+            caption: ''
+          }
+        ]
+      }
+    };
+
+    function openAssoModal(key) {
+      const data = assoGalleries[key];
+      if (!data) return;
+
+      document.getElementById('assoModalBadge').textContent = data.badge;
+      document.getElementById('assoModalTitle').textContent = data.title;
+      document.getElementById('assoModalSub').textContent = data.subtitle;
+
+      const instaBtn = document.getElementById('assoModalInsta');
+      if (data.insta) {
+        instaBtn.href = data.insta;
+        instaBtn.style.display = 'inline-flex';
+      } else {
+        instaBtn.style.display = 'none';
+      }
+
+      const grid = document.getElementById('assoModalGrid');
+      grid.innerHTML = data.items.map(item => `
+        <figure class="asso-canva-card" style="margin: 0;">
+          <div class="asso-canva-img-wrap">
+            <img src="${item.src}" alt="${item.title}">
+          </div>
+          <figcaption class="asso-canva-caption">
+            <strong>${item.title}</strong>
+            <span>${item.caption}</span>
+          </figcaption>
+        </figure>
+      `).join('');
+
+      document.getElementById('assoModal').classList.add('is-open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeAssoModal(event) {
+      if (event && event.target !== event.currentTarget) return;
+      document.getElementById('assoModal').classList.remove('is-open');
+      document.body.style.overflow = '';
+    }
+
+    // Fermeture avec la touche Échap
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeAssoModal();
+    });
+  </script>
+</body>
+</html>
